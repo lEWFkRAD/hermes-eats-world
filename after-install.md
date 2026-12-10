@@ -19,9 +19,10 @@ Hermes installed this plugin in the active profile's persistent plugin directory
 
 For additional profiles, run `hermes profile use <profile>`, then `hermes plugins
 install lEWFkRAD/hermes-eats-world --enable`, `hermes heaw setup`, and `hermes
-gateway restart`. Profile selection is sticky in Hermes 0.20; switch back with
+gateway restart`. Profile selection is sticky in Hermes 1.0; switch back with
 `hermes profile use default` when finished. Plugin state, runtime dependencies,
-and responses remain scoped to the active profile's `HERMES_HOME`.
+and responses remain scoped to the active profile's `HERMES_HOME`
+(`plugin-data\hermes-eats-world`).
 
 Read `SECURITY.md` before enabling this sidecar on a workstation containing
 client, financial, health, credential, or other sensitive information.

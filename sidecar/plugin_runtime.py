@@ -18,15 +18,40 @@ RUNTIME_REQUIREMENTS = Path(__file__).with_name("runtime-requirements.txt")
 
 
 def hermes_home() -> Path:
+    try:
+        from hermes_constants import get_hermes_home
+
+        return Path(get_hermes_home())
+    except Exception:
+        pass
     configured = os.environ.get("HERMES_HOME")
-    return Path(configured).expanduser() if configured else Path.home() / ".hermes"
+    if configured:
+        return Path(configured).expanduser()
+    if os.name == "nt":
+        local = os.environ.get("LOCALAPPDATA")
+        if local:
+            return Path(local) / "hermes"
+    return Path.home() / ".hermes"
+
+
+def plugin_data_root() -> Path:
+    try:
+        from plugins.plugin_storage import plugin_data_dir
+
+        return Path(plugin_data_dir("hermes-eats-world"))
+    except Exception:
+        return hermes_home() / "plugin-data" / "hermes-eats-world"
 
 
 def runtime_dir() -> Path:
     override = os.environ.get("HEAW_RUNTIME_DIR")
     if override:
         return Path(override).expanduser()
-    return hermes_home() / "plugin-runtimes" / "hermes-eats-world" / PLUGIN_VERSION
+    target = plugin_data_root() / "runtimes" / PLUGIN_VERSION
+    legacy = hermes_home() / "plugin-runtimes" / "hermes-eats-world" / PLUGIN_VERSION
+    if not runtime_python(target).is_file() and runtime_python(legacy).is_file():
+        return legacy
+    return target
 
 
 def runtime_python(path: Path | None = None) -> Path:

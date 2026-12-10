@@ -33,9 +33,11 @@ controls, never captures a screenshot, and runs UIA traversal in a killable,
 profile-owned runtime. Element labels and automation IDs remain available for
 perception and can still be sensitive; every response describes that boundary.
 
-`hermes heaw setup` installs Windows UIA dependencies under the active
-`HERMES_HOME\plugin-runtimes` directory. It does not modify Hermes's own Python
-environment. Use `hermes heaw status` to inspect the runtime.
+`hermes heaw setup` installs Windows UIA dependencies under the active profile's
+durable plugin storage (`HERMES_HOME\plugin-data\hermes-eats-world\runtimes`,
+with automatic fallback for existing `HERMES_HOME\plugin-runtimes` installs). It
+does not modify Hermes's own Python environment. Use `hermes heaw status` to
+inspect the runtime.
 
 ### Multiple Hermes profiles
 

@@ -14,7 +14,9 @@ def test_standalone_plugin_manifest_has_required_identity():
     assert "manifest_version: 1" in manifest
     assert "name: hermes-eats-world" in manifest
     assert "version: 1.1.0" in manifest
+    assert 'requires_hermes: ">=0.23.0"' in manifest
     assert "kind: standalone" in manifest
+    assert "python_runtime: external" in manifest
     assert "  - windows" in manifest
     assert "  - uia_perceive_window" in manifest
     assert (ROOT / "__init__.py").is_file()
