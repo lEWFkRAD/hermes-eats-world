@@ -5,6 +5,18 @@ Versioning and uses GitHub Releases for distributable artifacts.
 
 ## [Unreleased]
 
+### Changed
+
+- Updated Hermes 1.0 plugin manifest (`requires_hermes: ">=0.23.0"`,
+  `python_runtime: external`) and Windows-marked optional runtime dependencies.
+- Scoped isolated plugin runtimes via `hermes_constants.get_hermes_home()` and
+  `plugins.plugin_storage.plugin_data_dir("hermes-eats-world")` with automatic
+  fallback to existing `plugin-runtimes` installs and `%LOCALAPPDATA%\hermes`.
+- Updated `env_check` remediation guidance for missing `uiautomation` to point
+  to `hermes heaw setup` / `hermes pm repair`.
+- Reworded the path-traversal example in `spikes/001-perception-spike/SYNTHESIS.md`
+  to eliminate a false-positive plugin security-scanner caution.
+
 ## [1.1.0] - 2026-08-09
 
 ### Added

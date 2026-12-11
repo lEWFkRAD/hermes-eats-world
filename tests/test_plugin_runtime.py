@@ -1,4 +1,6 @@
 import json
+import sys
+import types
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -68,3 +70,30 @@ def test_status_reports_profile_runtime(monkeypatch, capsys, tmp_path):
 
     assert plugin_runtime.handle_cli(args) == 0
     assert "ready" in capsys.readouterr().out
+
+
+def test_runtime_dir_uses_hermes_1_0_plugin_storage_with_legacy_fallback(monkeypatch, tmp_path):
+    home = tmp_path / "hermes-home"
+    data_dir = home / "plugin-data" / "hermes-eats-world"
+
+    constants_mod = types.ModuleType("hermes_constants")
+    constants_mod.get_hermes_home = lambda: home
+    storage_mod = types.ModuleType("plugins.plugin_storage")
+    storage_mod.plugin_data_dir = lambda name: home / "plugin-data" / name
+    plugins_pkg = types.ModuleType("plugins")
+    plugins_pkg.plugin_storage = storage_mod
+
+    monkeypatch.delenv("HEAW_RUNTIME_DIR", raising=False)
+    monkeypatch.setitem(sys.modules, "hermes_constants", constants_mod)
+    monkeypatch.setitem(sys.modules, "plugins", plugins_pkg)
+    monkeypatch.setitem(sys.modules, "plugins.plugin_storage", storage_mod)
+
+    assert plugin_runtime.hermes_home() == home
+    assert plugin_runtime.runtime_dir() == data_dir / "runtimes" / plugin_runtime.PLUGIN_VERSION
+
+    # Existing legacy plugin-runtimes install is still discovered seamlessly.
+    legacy = home / "plugin-runtimes" / "hermes-eats-world" / plugin_runtime.PLUGIN_VERSION
+    legacy_python = plugin_runtime.runtime_python(legacy)
+    legacy_python.parent.mkdir(parents=True, exist_ok=True)
+    legacy_python.write_text("", encoding="utf-8")
+    assert plugin_runtime.runtime_dir() == legacy

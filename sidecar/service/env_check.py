@@ -82,7 +82,10 @@ def check_environment() -> EnvCheckResult:
     if importlib.util.find_spec("uiautomation") is not None:
         result.add_info("uiautomation", "available")
     else:
-        result.add_error("uiautomation module not installed. Run: pip install uiautomation")
+        result.add_error(
+            "uiautomation module not installed. Run 'hermes heaw setup' to build "
+            "the plugin runtime (or 'hermes pm repair' for PM-managed environments)."
+        )
         return result
 
     # 3. DPI awareness

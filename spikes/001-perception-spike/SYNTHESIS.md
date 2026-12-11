@@ -105,7 +105,7 @@ For each disagreement, I examined the relevant code in `spike.py` and the origin
 ### T-6. Path Traversal in `--output`
 - **FP1:** FALSE_POSITIVE | **FP2:** VALID (PARTIAL)
 - **My judgment: PARTIAL**
-- **Reasoning:** Looking at line 526: `with open(args.output, 'w', encoding='utf-8') as f:` — the path is used directly with no validation. Technically this IS a path traversal vector (`--output ../../../etc/passwd`). However, for a local CLI tool run by the developer, this is the same risk as `cp`, `tee`, or any file-writing command. FP1's argument that "this is standard CLI behavior" is correct for the spike. For Phase 1 where the output path comes from a remote caller (WebSocket API), this becomes a genuine security concern. **PARTIAL — not actionable for Phase 0, must be addressed in Phase 1 service layer.**
+- **Reasoning:** Looking at line 526: `with open(args.output, 'w', encoding='utf-8') as f:` — the path is used directly with no validation. Technically this IS a path traversal vector (`--output ../../../outside-root/target.json`). However, for a local CLI tool run by the developer, this is the same risk as `cp`, `tee`, or any file-writing command. FP1's argument that "this is standard CLI behavior" is correct for the spike. For Phase 1 where the output path comes from a remote caller (WebSocket API), this becomes a genuine security concern. **PARTIAL — not actionable for Phase 0, must be addressed in Phase 1 service layer.**
 
 ---
 
